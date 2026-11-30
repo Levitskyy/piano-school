@@ -22,3 +22,23 @@ export async function getTeacherLessons(): Promise<TeacherLessonBooking[]> {
     return [];
   }
 }
+
+export type TeacherLessonSlot = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+  duration_minutes: number;
+  status: string;
+  student_name: string | null;
+  offer_title: string | null;
+};
+
+export async function getTeacherSlots(): Promise<TeacherLessonSlot[]> {
+  try {
+    const response = await fetchWithSession("/teacher/slots");
+    if (!response.ok) return [];
+    return (await response.json()) as TeacherLessonSlot[];
+  } catch {
+    return [];
+  }
+}

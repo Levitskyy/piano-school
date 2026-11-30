@@ -55,6 +55,9 @@ const statusLabels: Record<string, string> = {
   completed: "завершено",
   in_progress: "в работе",
   pending: "ожидает",
+  free: "свободен",
+  booked: "занят",
+  blocked: "закрыт",
 };
 
 export function formatStatusLabel(status: string): string {
