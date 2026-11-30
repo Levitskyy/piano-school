@@ -18,6 +18,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.constants import LESSON_DURATION_MINUTES
 from app.models.base import Base
 from app.models.user import User
 
@@ -61,7 +62,7 @@ class IndividualLessonOffer(Base):
         String(20), default=IndividualLessonOfferKind.SINGLE.value, index=True
     )
     lessons_count: Mapped[int] = mapped_column(Integer, default=1)
-    duration_minutes: Mapped[int] = mapped_column(Integer, default=60)
+    duration_minutes: Mapped[int] = mapped_column(Integer, default=LESSON_DURATION_MINUTES)
     price_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
     currency: Mapped[str] = mapped_column(String(3), default="RUB")
     validity_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -80,7 +81,7 @@ class LessonSlot(Base):
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), unique=True, index=True)
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    duration_minutes: Mapped[int] = mapped_column(Integer, default=60)
+    duration_minutes: Mapped[int] = mapped_column(Integer, default=LESSON_DURATION_MINUTES)
     status: Mapped[str] = mapped_column(String(20), default=LessonSlotStatus.FREE.value, index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, server_default=func.now()

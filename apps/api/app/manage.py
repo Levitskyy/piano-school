@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 
+from app.constants import LESSON_DURATION_MINUTES
 from app.db import SessionLocal
 from app.models.course import (
     Course,
@@ -192,24 +193,26 @@ async def seed_individual_lesson_offers() -> None:
             slug="single",
             title="Разовый урок",
             description=(
-                "Одно индивидуальное занятие 60 минут. Удобный слот выбирается "
-                "при покупке, ссылка на встречу добавляется преподавателем вручную."
+                f"Одно индивидуальное занятие {LESSON_DURATION_MINUTES} минут. "
+                "Удобный слот выбирается при покупке, ссылка на встречу "
+                "добавляется преподавателем вручную."
             ),
             kind=IndividualLessonOfferKind.SINGLE.value,
             lessons_count=1,
-            duration_minutes=60,
+            duration_minutes=LESSON_DURATION_MINUTES,
             position=0,
         ),
         IndividualLessonOffer(
             slug="package-4",
             title="Пакет из 4 уроков",
             description=(
-                "Четыре индивидуальных занятия по 60 минут. Первый слот выбирается "
-                "при покупке, остальные — из остатка пакета в кабинете."
+                f"Четыре индивидуальных занятия по {LESSON_DURATION_MINUTES} минут. "
+                "Первый слот выбирается при покупке, остальные — из остатка пакета "
+                "в кабинете."
             ),
             kind=IndividualLessonOfferKind.PACKAGE.value,
             lessons_count=4,
-            duration_minutes=60,
+            duration_minutes=LESSON_DURATION_MINUTES,
             validity_days=180,
             position=1,
         ),
@@ -217,12 +220,12 @@ async def seed_individual_lesson_offers() -> None:
             slug="package-8",
             title="Пакет из 8 уроков",
             description=(
-                "Восемь индивидуальных занятий по 60 минут. Записывайтесь на слоты "
-                "по мере использования пакета."
+                f"Восемь индивидуальных занятий по {LESSON_DURATION_MINUTES} минут. "
+                "Записывайтесь на слоты по мере использования пакета."
             ),
             kind=IndividualLessonOfferKind.PACKAGE.value,
             lessons_count=8,
-            duration_minutes=60,
+            duration_minutes=LESSON_DURATION_MINUTES,
             validity_days=365,
             position=2,
         ),
@@ -258,8 +261,8 @@ async def seed_lesson_slots(days: int = 30) -> None:
             slots.append(
                 LessonSlot(
                     starts_at=start_utc,
-                    ends_at=start_utc + timedelta(minutes=60),
-                    duration_minutes=60,
+                    ends_at=start_utc + timedelta(minutes=LESSON_DURATION_MINUTES),
+                    duration_minutes=LESSON_DURATION_MINUTES,
                     status=LessonSlotStatus.FREE.value,
                 )
             )

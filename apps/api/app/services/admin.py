@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.constants import LESSON_DURATION_MINUTES
 from app.models.individual_lessons import (
     IndividualLessonOffer,
     IndividualLessonOfferKind,
@@ -152,7 +153,7 @@ async def create_offer(
             else IndividualLessonOfferKind.PACKAGE.value
         ),
         lessons_count=lessons_count,
-        duration_minutes=60,
+        duration_minutes=LESSON_DURATION_MINUTES,
         price_minor=price_to_minor(price),
         currency="RUB",
         validity_days=validity_days,
