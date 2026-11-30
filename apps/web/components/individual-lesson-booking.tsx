@@ -262,7 +262,10 @@ export function IndividualLessonBooking({
             <span className="step-number">1</span>
             <div>
               <h2>Выберите формат</h2>
-              <p>Занятия идут по 60 минут. Цена указана в каждом формате.</p>
+              <p>
+                Занятия идут по {offers[0]?.duration_minutes ?? 45} минут. Цена
+                указана в каждом формате.
+              </p>
             </div>
           </div>
           <div className="offer-grid" role="radiogroup" aria-label="Формат занятий">

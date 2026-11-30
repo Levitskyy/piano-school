@@ -63,12 +63,14 @@ async def test_admin_manages_lesson_packages(
             "lessons_count": 6,
             "price": "7490",
             "validity_days": 180,
+            "duration_minutes": 90,
         },
     )
     assert created.status_code == 201, created.text
     offer = created.json()
     assert offer["slug"] == "paket-iz-6-urokov"
     assert offer["kind"] == "package"
+    assert offer["duration_minutes"] == 45
     assert offer["price_minor"] == 749_000
     assert offer["validity_days"] == 180
     assert offer["is_active"] is True
@@ -86,6 +88,7 @@ async def test_admin_manages_lesson_packages(
             "price": "6999.99",
             "validity_days": 200,
             "is_active": False,
+            "duration_minutes": 90,
         },
     )
     assert updated.status_code == 200, updated.text
@@ -93,6 +96,7 @@ async def test_admin_manages_lesson_packages(
     assert changed["title"] == "Пакет из 5 уроков"
     assert changed["description"] == "Обновлённое описание"
     assert changed["lessons_count"] == 5
+    assert changed["duration_minutes"] == 45
     assert changed["price_minor"] == 699_999
     assert changed["validity_days"] == 200
     assert changed["is_active"] is False
