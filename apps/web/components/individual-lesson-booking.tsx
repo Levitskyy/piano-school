@@ -478,12 +478,11 @@ export function IndividualLessonBooking({
               }
               aria-describedby="payment-provider-hint"
             >
-              <option value="yookassa">ЮKassa — карты российских банков</option>
-              <option value="prodamus">Prodamus — иностранные карты</option>
+              <option value="yookassa">ЮKassa</option>
+              <option value="prodamus">Prodamus</option>
             </select>
             <p className="field-hint" id="payment-provider-hint">
-              Цены указаны в рублях. При оплате иностранной картой банк спишет сумму в валюте
-              карты по своему курсу.
+              Цены указаны в рублях.
             </p>
           </div>
           <div className="field field-consent">
