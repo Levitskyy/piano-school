@@ -21,6 +21,7 @@ from app.schemas.auth import (
     VerifyEmailIn,
 )
 from app.services import auth as auth_service
+from app.services import consent as consent_service
 from app.services.email import (
     EmailNotConfiguredError,
     get_email_sender,
@@ -107,6 +108,13 @@ async def register(
             detail="Пользователь с таким email уже существует",
         ) from exc
 
+    consent_service.record_consent(
+        session,
+        user_id=user.id,
+        kind="registration",
+        documents=consent_service.REGISTRATION_DOCUMENTS,
+        request=request,
+    )
     token = await auth_service.create_session(
         session,
         user=user,

@@ -67,6 +67,7 @@ def register_payload() -> dict[str, str]:
         "email": "anna@example.com",
         "password": "very-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
 
 

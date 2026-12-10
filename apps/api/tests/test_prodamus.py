@@ -62,6 +62,7 @@ async def purchase(
             "slot_id": str(slot_id),
             "promo_code": promo_code,
             "payment_provider": "prodamus",
+            "terms_accepted": True,
         },
     )
     assert response.status_code == 200, response.text

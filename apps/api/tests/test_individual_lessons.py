@@ -6,6 +6,7 @@ from httpx import AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.models.consent import UserConsent
 from app.models.individual_lessons import (
     IndividualLessonOffer,
     IndividualLessonOfferKind,
@@ -131,6 +132,7 @@ async def purchase(
             "offer_id": str(offer_id),
             "slot_id": str(slot_id),
             "promo_code": promo_code,
+            "terms_accepted": True,
         },
     )
     assert response.status_code == 200, response.text
@@ -185,7 +187,11 @@ async def test_purchase_requires_payment_before_booking(
 
     unauthorized = await client.post(
         "/individual-lessons/purchase",
-        json={"offer_id": str(single_id), "slot_id": str(slot_one_id)},
+        json={
+            "offer_id": str(single_id),
+            "slot_id": str(slot_one_id),
+            "terms_accepted": True,
+        },
     )
     assert unauthorized.status_code == 401
 
@@ -209,7 +215,11 @@ async def test_purchase_requires_payment_before_booking(
 
     same_day_conflict = await client.post(
         "/individual-lessons/purchase",
-        json={"offer_id": str(package_id), "slot_id": str(slot_same_day_id)},
+        json={
+            "offer_id": str(package_id),
+            "slot_id": str(slot_same_day_id),
+            "terms_accepted": True,
+        },
     )
     assert same_day_conflict.status_code == 409
 
@@ -236,9 +246,68 @@ async def test_purchase_requires_payment_before_booking(
 
     conflict = await client.post(
         "/individual-lessons/purchase",
-        json={"offer_id": str(package_id), "slot_id": str(slot_one_id)},
+        json={
+            "offer_id": str(package_id),
+            "slot_id": str(slot_one_id),
+            "terms_accepted": True,
+        },
     )
     assert conflict.status_code == 409
+
+
+async def test_purchase_requires_explicit_consent(
+    client: AsyncClient,
+    session_factory: async_sessionmaker[AsyncSession],
+    register_payload: dict[str, str],
+) -> None:
+    single_id, _, slot_one_id, _, _, _ = await seed_offers_and_slots(session_factory)
+    await register_and_verify(client, session_factory, register_payload)
+
+    response = await client.post(
+        "/individual-lessons/purchase",
+        json={
+            "offer_id": str(single_id),
+            "slot_id": str(slot_one_id),
+            "terms_accepted": False,
+        },
+    )
+    assert response.status_code == 422
+    assert "Публичной оферты" in response.text
+
+    async with session_factory() as session:
+        assert await session.scalar(select(PurchaseOrder)) is None
+
+
+async def test_purchase_stores_consent_record(
+    client: AsyncClient,
+    session_factory: async_sessionmaker[AsyncSession],
+    register_payload: dict[str, str],
+    monkeypatch,
+) -> None:
+    fake = FakeYooKassa()
+    monkeypatch.setattr("app.services.payments._yookassa", fake)
+    single_id, _, slot_one_id, _, _, _ = await seed_offers_and_slots(session_factory)
+    await register_and_verify(client, session_factory, register_payload)
+
+    await purchase(client, single_id, slot_one_id)
+
+    async with session_factory() as session:
+        user = await session.scalar(
+            select(User).where(User.email == register_payload["email"])
+        )
+        assert user is not None
+        consent = await session.scalar(
+            select(UserConsent).where(
+                UserConsent.user_id == user.id,
+                UserConsent.kind == "purchase",
+            )
+        )
+        assert consent is not None
+        assert consent.documents == "/oferta,/privacy"
+        assert consent.document_version == "2026-12-02"
+        assert consent.accepted_at is not None
+        assert consent.ip_address
+        assert consent.user_agent
 
 
 async def test_payment_and_package_use_offer_snapshot(
@@ -341,7 +410,11 @@ async def test_unverified_email_cannot_pay_or_book(
 
     blocked_payment = await client.post(
         "/individual-lessons/purchase",
-        json={"offer_id": str(single_id), "slot_id": str(slot_one_id)},
+        json={
+            "offer_id": str(single_id),
+            "slot_id": str(slot_one_id),
+            "terms_accepted": True,
+        },
     )
     assert blocked_payment.status_code == 403
     assert "Подтвердите email" in blocked_payment.json()["detail"]
@@ -388,6 +461,7 @@ async def test_one_time_promo_code_discounts_payment(
             "offer_id": str(single_id),
             "slot_id": str(two_id),
             "promo_code": "PERVIY",
+            "terms_accepted": True,
         },
     )
     assert reused.status_code == 409
@@ -414,6 +488,7 @@ async def test_promo_code_does_not_apply_to_another_offer(
             "offer_id": str(package_id),
             "slot_id": str(one_id),
             "promo_code": "BESPLATNO",
+            "terms_accepted": True,
         },
     )
     assert wrong_offer.status_code == 409
@@ -608,6 +683,7 @@ async def test_promo_code_is_reserved_for_pending_order(
             "offer_id": str(single_id),
             "slot_id": str(two_id),
             "promo_code": "PERVIY",
+            "terms_accepted": True,
         },
     )
     assert second.status_code == 409
@@ -740,6 +816,7 @@ async def test_student_cannot_cancel_too_late_but_teacher_can(
         "email": "teacher@example.com",
         "password": "teacher-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     await register_and_verify(client, session_factory, teacher_payload)
     async with session_factory() as session:
