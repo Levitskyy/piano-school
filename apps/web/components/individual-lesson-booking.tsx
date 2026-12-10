@@ -189,6 +189,7 @@ export function IndividualLessonBooking({
           slot_id: slotId,
           promo_code: promoCode.trim() || null,
           payment_provider: paymentProvider,
+          terms_accepted: consent,
         }),
       });
       if (!response.ok) {
@@ -504,7 +505,9 @@ export function IndividualLessonBooking({
                 <Link href="/privacy" target="_blank" rel="noopener noreferrer">
                   Политики конфиденциальности
                 </Link>
-                , в том числе правила отмены, переноса и возврата.
+                , в том числе правила отмены, переноса и возврата, и даю согласие на
+                обработку персональных данных, включая передачу в США (Resend) для
+                доставки писем.
               </span>
             </label>
           </div>

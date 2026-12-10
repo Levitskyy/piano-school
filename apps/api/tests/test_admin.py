@@ -17,6 +17,7 @@ async def login_as_admin(
         "email": "admin@example.com",
         "password": "admin-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     assert (await client.post("/auth/register", json=payload)).status_code == 201
     async with session_factory() as session:
@@ -41,6 +42,7 @@ async def test_admin_manages_lesson_packages(
         "email": "student@example.com",
         "password": "student-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     assert (await client.post("/auth/register", json=payload)).status_code == 201
     assert (await client.post("/auth/login", json={
@@ -165,6 +167,7 @@ async def test_admin_prices_and_promo_codes(
         "email": "student@example.com",
         "password": "student-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     assert (await client.post("/auth/register", json=student)).status_code == 201
     assert (await client.post("/auth/login", json={

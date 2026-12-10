@@ -1,6 +1,6 @@
 # Продакшен на VPS (193.233.88.115)
 
-Текущее состояние: домен `levickaya.ru` подключён, HTTPS работает с сертификатом Let's Encrypt для `levickaya.ru` и `www.levickaya.ru` (`curl -I https://levickaya.ru/` → 200). `PUBLIC_BASE_URL=https://levickaya.ru`, письма отправляются через Resend. По старому IP браузер по-прежнему покажет предупреждение о сертификате — используйте домен.
+Текущее состояние: домен `levickaya.ru` подключён, HTTPS работает с сертификатом Let's Encrypt для `levickaya.ru` и `www.levickaya.ru` (`curl -I https://levickaya.ru/` → 200). `PUBLIC_BASE_URL=https://levickaya.ru`. **С 11.12.2026 письма не отправляются:** `EMAIL_PROVIDER=off` до завершения процедуры РКН; подтверждение email — вручную. По старому IP браузер по-прежнему покажет предупреждение о сертификате — используйте домен.
 
 Тестовый платёж через ЮKassa проведён 25.11.2026: заказ `aadbc860-c401-4de0-a3d8-0a890a882064`, статус `succeeded`, запись и пакет созданы. Подробности — в разделе «Проверенный тестовый платёж» ниже.
 
@@ -41,7 +41,7 @@
 | `PUBLIC_BASE_URL` | `https://levickaya.ru` |
 | `FRONTEND_URL`, `YOOKASSA_RETURN_URL`, `CORS_ORIGINS` | задаются в compose из `PUBLIC_BASE_URL` |
 | `COURSES_ENABLED` | `false` (первый запуск: только индивидуальные занятия) |
-| `EMAIL_PROVIDER` | `resend`; `RESEND_API_KEY` и `EMAIL_FROM` заданы (значения — только в `.env` на сервере) |
+| `EMAIL_PROVIDER` | `off` с 11.12.2026; `RESEND_API_KEY` и `EMAIL_FROM` сохранены для возврата (значения — только в `.env` на сервере) |
 | `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `YOOKASSA_RETURN_URL` | заполнены; тестовый платёж 25.11.2026 прошёл |
 | `PRODAMUS_FORM_URL`, `PRODAMUS_SECRET_KEY`, `PRODAMUS_PAYMENT_METHOD`, `PRODAMUS_CURRENCY` | в `.env` пока не заданы; действуют дефолты `https://payform.ru/`, `monetaworld`, `rub`, пустой секретный ключ |
 
@@ -124,9 +124,33 @@ fail2ban-client status
    Глобальный SuccessURL в кабинете можно оставить, но код передаёт `urlSuccess` явно.
    Перед реальными платежами получить в поддержке письменное подтверждение приёма карт США
    для плательщика НПД.
-5. [ ] Проверить, что домен подтверждён в Resend (SPF/DKIM): переменные уже заданы, но без записей DNS письма могут попадать в спам.
+5. [ ] Resend отключён с 11.12.2026. При возврате проверить, что домен подтверждён (SPF/DKIM): без записей DNS письма могут попадать в спам.
 6. [ ] Настроить ежедневный бэкап `pgdata` + `redisdata` (например, `pg_dump` в cron + копия на удалённое хранилище).
 7. [ ] Убрать `X-Robots-Tag: noindex` и увеличить HSTS в `nginx.conf` (отдельным PR).
+
+## Персональные данные (152-ФЗ)
+
+- [x] Основное уведомление в Роскомнадзор подано; черновик хранится локально и в
+  репозиторий не включается.
+- [x] Resend отключён 11.12.2026 (`EMAIL_PROVIDER=off`), передача в США остановлена.
+  Резервная копия `.env` — `.env.bak-20261211-email-off`. После 10 рабочих дней с даты
+  подачи уведомления о трансграничной передаче вернуть `EMAIL_PROVIDER=resend` или
+  включить `EMAIL_PROVIDER=unisender`.
+- [x] Пока почта отключена, email подтверждается вручную:
+  `docker compose --env-file .env -f infra/production/docker-compose.yml exec -T postgres psql -U piano -d piano_school -c "UPDATE users SET email_verified_at = now() WHERE lower(email) = lower('user@example.com');"`
+  Восстановление пароля недоступно (503); сброс выполняет оператор вручную.
+- [ ] Применить миграцию согласий: `alembic upgrade head` (workflow делает это
+  автоматически при деплое). Проверить таблицу `user_consents`.
+- [ ] Проверить, что в production-формах отправляется `terms_accepted: true` и что без
+  чекбокса регистрация/покупка блокируются.
+- [ ] Для существующих пользователей, принявших редакцию 2025 года, получить повторное
+  согласие или не передавать их данные в США.
+- [ ] Оформить поручения обработки с ЮKassa, Prodamus, Aeza, Resend и Mail.ru:
+  [personal-data/09-processors.md](personal-data/09-processors.md).
+- [ ] Проверить, что бэкапы не уходят за границу. Если уходят — это отдельная
+  трансграничная передача.
+- [ ] Утвердить приказ, положение, сроки хранения и порядок инцидентов:
+  [personal-data/](personal-data/README.md).
 
 ## Откат при потере SSH
 

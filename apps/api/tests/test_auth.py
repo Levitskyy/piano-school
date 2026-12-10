@@ -1,9 +1,11 @@
 from urllib.parse import parse_qs, urlparse
+from uuid import UUID
 
 from httpx import AsyncClient
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.models.consent import UserConsent
 from app.models.user import User
 
 
@@ -34,6 +36,38 @@ async def test_register_login_me_logout(
     )
     assert login.status_code == 200
     assert login.json()["email"] == "anna@example.com"
+
+
+async def test_register_requires_explicit_consent(
+    client: AsyncClient, register_payload: dict[str, str]
+) -> None:
+    response = await client.post(
+        "/auth/register",
+        json={**register_payload, "terms_accepted": False},
+    )
+    assert response.status_code == 422
+    assert "Публичной оферты" in response.text
+
+
+async def test_register_stores_consent_record(
+    client: AsyncClient,
+    session_factory: async_sessionmaker[AsyncSession],
+    register_payload: dict[str, str],
+) -> None:
+    response = await client.post("/auth/register", json=register_payload)
+    assert response.status_code == 201
+
+    async with session_factory() as session:
+        consent = await session.scalar(
+            select(UserConsent).where(UserConsent.user_id == UUID(response.json()["id"]))
+        )
+        assert consent is not None
+        assert consent.kind == "registration"
+        assert consent.document_version == "2026-12-02"
+        assert consent.documents == "/oferta,/privacy"
+        assert consent.accepted_at is not None
+        assert consent.ip_address
+        assert consent.user_agent
 
 
 async def test_duplicate_email_is_rejected(

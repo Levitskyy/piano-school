@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 from uuid import UUID, uuid4
 
 import httpx
+from fastapi import Request
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -32,6 +33,7 @@ from app.models.payments import (
     PurchaseOrderStatus,
 )
 from app.models.user import User
+from app.services import consent as consent_service
 from app.services import individual_lessons as lessons
 
 logger = logging.getLogger(__name__)
@@ -436,6 +438,8 @@ async def create_purchase_payment(
     slot_id: UUID,
     promo_code: str | None = None,
     provider: PaymentProvider = PaymentProvider.YOOKASSA,
+    *,
+    request: Request,
 ) -> tuple[PurchaseOrder, str]:
     offer = await session.scalar(
         select(IndividualLessonOffer).where(
@@ -543,6 +547,14 @@ async def create_purchase_payment(
     except PaymentError:
         await session.rollback()
         raise
+
+    consent_service.record_consent(
+        session,
+        user_id=user.id,
+        kind="purchase",
+        documents=consent_service.PURCHASE_DOCUMENTS,
+        request=request,
+    )
 
     try:
         await session.commit()

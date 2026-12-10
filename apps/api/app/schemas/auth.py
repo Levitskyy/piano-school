@@ -41,6 +41,7 @@ class RegisterIn(BaseModel):
     password: Password
     timezone: str = "Europe/Moscow"
     preferred_language: str = Field(default="ru", min_length=2, max_length=10)
+    terms_accepted: bool
 
     @field_validator("name")
     @classmethod
@@ -59,6 +60,15 @@ class RegisterIn(BaseModel):
     @classmethod
     def check_timezone(cls, value: str) -> str:
         return validate_timezone(value)
+
+    @field_validator("terms_accepted")
+    @classmethod
+    def require_terms(cls, value: bool) -> bool:
+        if value is not True:
+            raise ValueError(
+                "Необходимо принять условия Публичной оферты и Политики конфиденциальности"
+            )
+        return value
 
 
 class LoginIn(BaseModel):

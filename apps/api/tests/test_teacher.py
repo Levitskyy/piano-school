@@ -74,7 +74,11 @@ async def test_teacher_views_bookings_and_sets_meeting_url(
 
     purchased = await client.post(
         "/individual-lessons/purchase",
-        json={"offer_id": str(offer_id), "slot_id": str(slot_id)},
+        json={
+            "offer_id": str(offer_id),
+            "slot_id": str(slot_id),
+            "terms_accepted": True,
+        },
     )
     assert purchased.status_code == 200, purchased.text
     payment_id = next(
@@ -98,6 +102,7 @@ async def test_teacher_views_bookings_and_sets_meeting_url(
         "email": "teacher@example.com",
         "password": "teacher-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     assert (await client.post("/auth/register", json=teacher_payload)).status_code == 201
     async with session_factory() as session:
@@ -158,6 +163,7 @@ async def _login_as_teacher(
         "email": email,
         "password": "teacher-secret-123",
         "timezone": "Europe/Moscow",
+        "terms_accepted": True,
     }
     assert (await client.post("/auth/register", json=payload)).status_code == 201
     async with session_factory() as session:

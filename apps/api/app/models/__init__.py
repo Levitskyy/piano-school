@@ -1,4 +1,5 @@
 from app.models.base import Base
+from app.models.consent import UserConsent
 from app.models.course import (
     AccessSource,
     Course,
@@ -69,6 +70,7 @@ __all__ = [
     "ProgressStatus",
     "StudentProfile",
     "User",
+    "UserConsent",
     "UserRole",
     "UserSession",
     "VideoStatus",

@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import (
@@ -58,6 +58,7 @@ async def get_account_lessons(
 @router.post("/purchase", response_model=PurchasePaymentOut)
 async def purchase_lesson(
     payload: PurchasePaymentIn,
+    request: Request,
     user: User = Depends(require_verified_email),
     session: AsyncSession = Depends(get_session),
 ) -> PurchasePaymentOut:
@@ -70,6 +71,7 @@ async def purchase_lesson(
             payload.slot_id,
             payload.promo_code,
             PaymentProvider(payload.payment_provider),
+            request=request,
         )
     except LookupError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc

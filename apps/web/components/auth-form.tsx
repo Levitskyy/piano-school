@@ -53,6 +53,7 @@ export function AuthForm({ mode, headingId, next }: AuthFormProps) {
           email: String(data.get("email") ?? ""),
           password: String(data.get("password") ?? ""),
           timezone: detectBrowserTimezone() ?? "Europe/Moscow",
+          terms_accepted: consent,
         };
 
     try {
@@ -196,7 +197,9 @@ export function AuthForm({ mode, headingId, next }: AuthFormProps) {
               <Link href="/privacy" target="_blank" rel="noopener noreferrer">
                 Политики конфиденциальности
               </Link>
-              .
+              , даю согласие на обработку персональных данных и на их передачу в США
+              (Resend) для доставки писем. Согласие можно отозвать по адресу
+              levickaya.school@mail.ru.
             </span>
           </label>
         </div>
