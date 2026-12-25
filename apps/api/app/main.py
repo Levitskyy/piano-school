@@ -9,7 +9,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
 
     app = FastAPI(
-        title="Levickaya Piano API",
+        title="Левицкая Пиано API",
         version="0.1.0",
         openapi_url="/openapi.json",
     )

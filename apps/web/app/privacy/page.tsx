@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Политика конфиденциальности",
   description:
-    "Политика обработки и защиты персональных данных пользователей сайта Levickaya Piano.",
+    "Политика обработки и защиты персональных данных пользователей сайта Левицкая Пиано.",
 };
 
 export default function PrivacyPage() {

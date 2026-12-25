@@ -1,7 +1,7 @@
 // Контент лендинга для текущего запуска: только индивидуальные занятия.
 
 export const site = {
-  name: "Levickaya Piano",
+  name: "Левицкая Пиано",
   tagline: "Классическая школа. Живая музыка.",
 };
 
@@ -52,7 +52,7 @@ export const about = {
     "Короткие задания между занятиями",
     "Расписание в вашем часовом поясе",
   ],
-  portraitCaption: "Фотография преподавателя",
+  portraitCaption: "Лариса Левицкая",
 };
 
 export const process = {
@@ -80,7 +80,7 @@ export const process = {
 export const manifesto = {
   quote:
     "Игра на фортепиано развивает навык сосредоточения на внешнем: на музыкальном звуке с его характеристиками, ритмическими и звуковысотными.",
-  attribution: "Levickaya Piano",
+  attribution: "Левицкая Пиано",
 };
 
 export const faq = [

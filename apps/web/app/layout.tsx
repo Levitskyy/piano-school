@@ -19,16 +19,16 @@ const sans = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Levickaya Piano — фортепиано онлайн",
-    template: "%s — Levickaya Piano",
+    default: "Левицкая Пиано — фортепиано онлайн",
+    template: "%s — Левицкая Пиано",
   },
   description:
     "Индивидуальные уроки фортепиано онлайн с Ларисой Валентиновной. Классическая школа, живая музыка, удобный слот в вашем часовом поясе.",
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    siteName: "Levickaya Piano",
-    title: "Levickaya Piano — фортепиано онлайн",
+    siteName: "Левицкая Пиано",
+    title: "Левицкая Пиано — фортепиано онлайн",
     description:
       "Классическая школа. Живая музыка. Индивидуальные уроки фортепиано онлайн с Ларисой Валентиновной.",
   },

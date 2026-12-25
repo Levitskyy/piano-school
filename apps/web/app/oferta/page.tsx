@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Публичная оферта",
   description:
-    "Договор публичной оферты на оказание услуг онлайн-обучения игре на фортепиано — Levickaya Piano.",
+    "Договор публичной оферты на оказание услуг онлайн-обучения игре на фортепиано — Левицкая Пиано.",
 };
 
 export default function OfertaPage() {

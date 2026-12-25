@@ -5,7 +5,7 @@ import { ForgotPasswordForm } from "@/components/forgot-password-form";
 
 export const metadata: Metadata = {
   title: "Восстановление пароля",
-  description: "Восстановление доступа к аккаунту Levickaya Piano.",
+  description: "Восстановление доступа к аккаунту Левицкая Пиано.",
 };
 
 export default function ForgotPasswordPage() {
