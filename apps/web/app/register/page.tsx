@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Регистрация",
-  description: "Создайте аккаунт ученика Levickaya Piano.",
+  description: "Создайте аккаунт ученика Левицкая Пиано.",
 };
 
 export default async function RegisterPage() {

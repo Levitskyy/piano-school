@@ -131,7 +131,7 @@ export function VerifyEmailForm({
 
       <p className="field-hint" id={messageId} role="status" aria-live="polite">
         {message ??
-          "Откройте письмо от Levickaya Piano и нажмите на ссылку подтверждения. Ссылка действует 24 часа."}
+          "Откройте письмо от Левицкая Пиано и нажмите на ссылку подтверждения. Ссылка действует 24 часа."}
       </p>
 
       {token ? (

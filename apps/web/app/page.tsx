@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { SiteFooter } from "@/components/site-footer";
@@ -122,8 +123,14 @@ export default function HomePage() {
 
         <section className="section split" id="about">
           <figure className="portrait">
-            <div className="portrait-frame" aria-hidden="true">
-              <span>LP</span>
+            <div className="portrait-frame">
+              <Image
+                src="/teacher.webp"
+                alt="Лариса Левицкая, преподаватель фортепиано"
+                width={720}
+                height={1079}
+                unoptimized
+              />
             </div>
             <figcaption>{about.portraitCaption}</figcaption>
           </figure>

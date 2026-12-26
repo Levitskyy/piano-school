@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Подтверждение email",
-  description: "Подтвердите email в аккаунте Levickaya Piano.",
+  description: "Подтвердите email в аккаунте Левицкая Пиано.",
 };
 
 type VerifyEmailPageProps = {
@@ -38,7 +38,7 @@ export default async function VerifyEmailPage({
           ? "Готово: теперь можно оплачивать занятия и записываться на урок."
           : failed
             ? "Отправка письма не удалась. Попробуйте ещё раз — это не отменило регистрацию."
-            : "Откройте письмо от Levickaya Piano и перейдите по ссылке. Она действует 24 часа."
+            : "Откройте письмо от Левицкая Пиано и перейдите по ссылке. Она действует 24 часа."
       }
     >
       <VerifyEmailForm

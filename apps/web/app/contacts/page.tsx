@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Контакты",
-  description: "Контактные данные для связи по вопросам занятий, оплаты и обработки персональных данных Levickaya Piano.",
+  description: "Контактные данные для связи по вопросам занятий, оплаты и обработки персональных данных Левицкая Пиано.",
 };
 
 export default function ContactsPage() {

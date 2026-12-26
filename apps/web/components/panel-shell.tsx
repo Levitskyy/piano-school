@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { LogoutButton } from "@/components/logout-button";
 import { PanelNav, type PanelNavItem } from "@/components/panel-nav";
+import { site } from "@/content/landing";
 import type { User } from "@/lib/auth";
 import { panelsForRole, type PanelKey } from "@/lib/panels";
 
@@ -27,9 +28,9 @@ export function PanelShell({ user, panel, nav, children }: PanelShellProps) {
         <div className="panel-header-inner">
           <Link className="wordmark" href="/">
             <span className="wordmark-mark" aria-hidden="true">
-              LP
+              ЛП
             </span>
-            <span className="wordmark-text">Levickaya Piano</span>
+            <span className="wordmark-text">{site.name}</span>
           </Link>
 
           <div className="panel-account">

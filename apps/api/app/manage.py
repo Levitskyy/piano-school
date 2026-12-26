@@ -310,7 +310,7 @@ async def set_offer_price(slug: str, price: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Levickaya Piano management commands")
+    parser = argparse.ArgumentParser(description="Левицкая Пиано management commands")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     role_parser = subparsers.add_parser("set-role", help="Изменить роль пользователя")
