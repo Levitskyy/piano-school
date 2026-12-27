@@ -14,7 +14,6 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <p className="footer-wordmark">{site.name}</p>
-          <p className="footer-tagline">{site.tagline}</p>
         </div>
 
         <nav aria-label="Дополнительная">

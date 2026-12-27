@@ -75,7 +75,7 @@ export default async function AdminUsersPage() {
                 <th scope="col">Имя</th>
                 <th scope="col">Email</th>
                 <th scope="col">Роль</th>
-                <th scope="col">Часовой пояс</th>
+                <th scope="col">Время</th>
                 <th scope="col">Регистрация</th>
               </tr>
             </thead>

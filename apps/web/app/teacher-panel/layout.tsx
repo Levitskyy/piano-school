@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 const teacherNav = [
   { href: "/teacher-panel", label: "Обзор" },
   { href: "/teacher-panel/lessons", label: "Занятия" },
-  { href: "/teacher-panel/slots", label: "Слоты" },
+  { href: "/teacher-panel/slots", label: "Свободное время" },
   { href: "/teacher-panel/students", label: "Ученики" },
 ];
 

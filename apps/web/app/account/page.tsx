@@ -6,7 +6,7 @@ const cards = [
   {
     href: "/individual-lessons",
     title: "Записаться на занятие",
-    text: "Выбрать слот, оплатить урок или списать занятие из пакета.",
+    text: "Выбрать время, оплатить урок или списать занятие из пакета.",
   },
   {
     href: "/account/individual-lessons",
@@ -16,7 +16,7 @@ const cards = [
   {
     href: "/account/profile",
     title: "Профиль",
-    text: "Имя, email и часовой пояс.",
+    text: "Имя, email и настройки времени.",
   },
 ];
 

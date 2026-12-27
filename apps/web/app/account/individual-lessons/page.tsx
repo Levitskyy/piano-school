@@ -32,8 +32,8 @@ export default async function AccountIndividualLessonsPage() {
         <p className="eyebrow">Расписание</p>
         <h1>Индивидуальные занятия</h1>
         <p className="panel-lead">
-          Купленные уроки, остаток по пакетам и ближайшие записи. Время указано в
-          вашем часовом поясе ({user.timezone}).
+          Купленные уроки, остаток по пакетам и ближайшие записи. Время указано по
+          вашему местному времени.
         </p>
       </header>
 
@@ -83,7 +83,7 @@ export default async function AccountIndividualLessonsPage() {
         {upcoming.length === 0 ? (
           <EmptyState
             title="Записей пока нет"
-            text="Выберите удобный слот — он появится здесь сразу после покупки."
+            text="Выберите удобное время — запись появится здесь сразу после покупки."
             action={
               <Link className="button" href="/individual-lessons">
                 Выбрать время

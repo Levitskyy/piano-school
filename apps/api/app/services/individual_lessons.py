@@ -209,7 +209,7 @@ async def _get_free_slot(session: AsyncSession, slot_id) -> LessonSlot:
         .with_for_update()
     )
     if slot is None:
-        raise SlotUnavailableError("Слот уже занят или недоступен")
+        raise SlotUnavailableError("Это время уже занято или недоступно")
     return slot
 
 
@@ -255,7 +255,7 @@ async def purchase_and_book(
     slot = await _get_free_slot(session, slot_id)
     await _ensure_no_booking_on_day(session, user, slot)
     if slot.duration_minutes != offer.duration_minutes:
-        raise SlotUnavailableError("Длительность слота не соответствует тарифу")
+        raise SlotUnavailableError("Длительность занятия не соответствует тарифу")
 
     now = datetime.now(UTC)
     package = LessonPackage(
@@ -275,7 +275,7 @@ async def purchase_and_book(
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotUnavailableError("Слот уже занят") from exc
+        raise SlotUnavailableError("Это время уже занято") from exc
 
     return booking_out_data(booking), package_out_data(package)
 
@@ -308,14 +308,14 @@ async def book_from_package(
     slot = await _get_free_slot(session, slot_id)
     await _ensure_no_booking_on_day(session, user, slot)
     if slot.duration_minutes != package.offer.duration_minutes:
-        raise SlotUnavailableError("Длительность слота не соответствует тарифу")
+        raise SlotUnavailableError("Длительность занятия не соответствует тарифу")
 
     booking = await _create_booking(session, user, package, slot)
     try:
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotUnavailableError("Слот уже занят") from exc
+        raise SlotUnavailableError("Это время уже занято") from exc
 
     return booking_out_data(booking)
 
@@ -424,7 +424,7 @@ async def reschedule_booking(
 
     new_slot = await _get_free_slot(session, new_slot_id)
     if new_slot.duration_minutes != booking.package.offer.duration_minutes:
-        raise SlotUnavailableError("Длительность слота не соответствует тарифу")
+        raise SlotUnavailableError("Длительность занятия не соответствует тарифу")
     await _ensure_no_booking_on_day(
         session, booking.user, new_slot, exclude_booking_id=booking.id
     )
@@ -437,7 +437,7 @@ async def reschedule_booking(
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotUnavailableError("Слот уже занят") from exc
+        raise SlotUnavailableError("Это время уже занято") from exc
 
     updated = await _get_booking(session, booking.id)
     if updated is None:

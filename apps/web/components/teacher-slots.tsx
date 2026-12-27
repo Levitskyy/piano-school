@@ -128,7 +128,7 @@ function SlotRow({
 
   async function handleDelete() {
     const label = formatSlotDay(slot.starts_at, timeZone);
-    if (!window.confirm(`Удалить слот ${label}, ${formatSlotTime(slot.starts_at, timeZone)}?`)) {
+    if (!window.confirm(`Удалить время ${label}, ${formatSlotTime(slot.starts_at, timeZone)}?`)) {
       return;
     }
 
@@ -374,7 +374,7 @@ export function TeacherSlotsManager({
         const result = body as BulkResult;
         if (result.created === 0) {
           setNotice(
-            `Новые слоты не созданы: всё выбранное время уже занято (${result.skipped}).`,
+            `Новое время не добавлено: всё выбранное время уже занято (${result.skipped}).`,
           );
         } else if (result.skipped > 0) {
           setNotice(
@@ -397,7 +397,7 @@ export function TeacherSlotsManager({
           setError(apiErrorMessage(body));
           return;
         }
-        setNotice("Слот добавлен. Ученики увидят его в расписании.");
+        setNotice("Время добавлено. Ученики увидят его в расписании.");
       }
 
       router.refresh();
@@ -417,8 +417,8 @@ export function TeacherSlotsManager({
           <div>
             <h2 id="slot-tools-title">Добавить время</h2>
             <p className="field-hint">
-              Время указывается в вашем часовом поясе ({timeZone}). Длительность
-              слота: {durationOptions.join(", ")} мин — как в тарифах.
+              Время указывается по вашему местному времени. Длительность
+              занятия: {durationOptions.join(", ")} мин — как в тарифах.
             </p>
           </div>
           <div className="slot-mode-switch" role="group" aria-label="Способ добавления">
@@ -428,7 +428,7 @@ export function TeacherSlotsManager({
               aria-pressed={!isBulk}
               onClick={() => switchMode("single")}
             >
-              Один слот
+              Одно занятие
             </button>
             <button
               className={isBulk ? "button button-small" : "button button-small button-ghost"}
@@ -520,7 +520,7 @@ export function TeacherSlotsManager({
               ? "Добавляем…"
               : isBulk
                 ? "Заполнить день"
-                : "Добавить слот"}
+                : "Добавить время"}
           </button>
         </form>
 
@@ -544,15 +544,15 @@ export function TeacherSlotsManager({
 
       <section className="account-section" aria-labelledby="slots-title">
         <div className="panel-section-head slot-section-head">
-          <h2 id="slots-title">Расписание слотов</h2>
+          <h2 id="slots-title">Расписание</h2>
           <p className="slot-total">
-            {slots.length} {slots.length === 1 ? "слот" : "слотов"} впереди
+            Свободных окон: {slots.length}
           </p>
         </div>
 
         {slots.length === 0 ? (
           <EmptyState
-            title="Свободных слотов пока нет"
+            title="Свободного времени пока нет"
             text="Добавьте время, когда готовы провести урок, и ученики смогут записаться."
           />
         ) : (

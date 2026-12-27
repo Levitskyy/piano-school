@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Индивидуальные занятия",
   description:
-    "Разовые уроки и пакеты занятий с выбором удобного времени в вашем часовом поясе.",
+    "Разовые уроки и пакеты занятий с выбором удобного времени.",
 };
 
 export default async function IndividualLessonsPage() {
@@ -35,7 +35,7 @@ export default async function IndividualLessonsPage() {
             Индивидуальные уроки
           </h1>
           <p className="lead">
-            Один урок или пакет занятий — выберите удобный слот в своём часовом поясе.
+            Один урок или пакет занятий — выберите удобное время.
             Ссылка на встречу появится в кабинете после подтверждения.
           </p>
         </section>

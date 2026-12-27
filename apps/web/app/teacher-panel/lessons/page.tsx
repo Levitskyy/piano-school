@@ -28,8 +28,8 @@ export default async function TeacherLessonsPage() {
         <p className="eyebrow">Преподаватель</p>
         <h1>Занятия</h1>
         <p className="panel-lead">
-          Все записи учеников и ссылки на встречи. Время указано в вашем часовом
-          поясе ({user.timezone}).
+          Все записи учеников и ссылки на встречи. Время указано по вашему
+          местному времени.
         </p>
       </header>
 

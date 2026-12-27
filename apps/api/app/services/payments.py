@@ -456,7 +456,7 @@ async def create_purchase_payment(
     slot = await lessons._get_free_slot(session, slot_id)
     await lessons._ensure_no_booking_on_day(session, user, slot)
     if slot.duration_minutes != offer.duration_minutes:
-        raise lessons.SlotUnavailableError("Длительность слота не соответствует тарифу")
+        raise lessons.SlotUnavailableError("Длительность занятия не соответствует тарифу")
 
     now = datetime.now(UTC)
     order_id = uuid4()

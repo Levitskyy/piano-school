@@ -59,7 +59,7 @@ export default async function BookLessonPage({ searchParams }: BookLessonPagePro
         <p className="eyebrow">Расписание</p>
         <h1>Запись на урок</h1>
         <p className="panel-lead">
-          Выберите удобный слот — занятие спишется из пакета сразу после
+          Выберите удобное время — занятие спишется из пакета сразу после
           подтверждения.
         </p>
       </header>

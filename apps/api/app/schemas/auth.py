@@ -12,7 +12,7 @@ def validate_timezone(value: str) -> str:
     try:
         ZoneInfo(value)
     except ZoneInfoNotFoundError as exc:
-        raise ValueError("Неизвестный часовой пояс") from exc
+        raise ValueError("Неизвестное значение времени") from exc
     return value
 
 

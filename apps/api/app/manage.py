@@ -194,7 +194,7 @@ async def seed_individual_lesson_offers() -> None:
             title="Разовый урок",
             description=(
                 f"Одно индивидуальное занятие {LESSON_DURATION_MINUTES} минут. "
-                "Удобный слот выбирается при покупке, ссылка на встречу "
+                "Удобное время выбирается при покупке, ссылка на встречу "
                 "добавляется преподавателем вручную."
             ),
             kind=IndividualLessonOfferKind.SINGLE.value,
@@ -207,7 +207,7 @@ async def seed_individual_lesson_offers() -> None:
             title="Пакет из 4 уроков",
             description=(
                 f"Четыре индивидуальных занятия по {LESSON_DURATION_MINUTES} минут. "
-                "Первый слот выбирается при покупке, остальные — из остатка пакета "
+                "Первое занятие выбирается при покупке, остальные — из остатка пакета "
                 "в кабинете."
             ),
             kind=IndividualLessonOfferKind.PACKAGE.value,
@@ -221,7 +221,7 @@ async def seed_individual_lesson_offers() -> None:
             title="Пакет из 8 уроков",
             description=(
                 f"Восемь индивидуальных занятий по {LESSON_DURATION_MINUTES} минут. "
-                "Записывайтесь на слоты по мере использования пакета."
+                "Записывайтесь на занятия по мере использования пакета."
             ),
             kind=IndividualLessonOfferKind.PACKAGE.value,
             lessons_count=8,
@@ -272,7 +272,7 @@ async def seed_lesson_slots(days: int = 30) -> None:
         new_slots = [slot for slot in slots if slot.starts_at not in existing]
         session.add_all(new_slots)
         await session.commit()
-        print(f"Создано слотов: {len(new_slots)}")
+        print(f"Создано окон: {len(new_slots)}")
 
 
 async def create_promo_code(
@@ -325,7 +325,7 @@ def main() -> None:
     subparsers.add_parser("seed-demo-course", help="Создать демонстрационный курс")
     subparsers.add_parser("seed-individual-lessons", help="Создать тарифы индивидуальных занятий")
     slots_parser = subparsers.add_parser(
-        "seed-lesson-slots", help="Создать свободные слоты расписания"
+        "seed-lesson-slots", help="Создать свободное время в расписании"
     )
     slots_parser.add_argument("--days", type=int, default=30)
 
