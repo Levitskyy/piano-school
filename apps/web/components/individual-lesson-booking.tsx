@@ -309,7 +309,7 @@ export function IndividualLessonBooking({
           <div>
             <h2>Выберите дату и время</h2>
             <p>
-              Время показано в вашем часовом поясе ({timeZone}). Слоты свободны на
+              Время показано по вашему местному времени. Свободное время — на
               ближайшие 60 дней.
               {isAuthenticated
                 ? " Дни, на которые вы уже записаны, скрыты."
@@ -319,7 +319,7 @@ export function IndividualLessonBooking({
         </div>
 
         {groups.length === 0 ? (
-          <p className="body-text">Сейчас нет свободных слотов. Загляните позже.</p>
+          <p className="body-text">Сейчас нет свободного времени. Загляните позже.</p>
         ) : (
           <div className="calendar">
             <div className="calendar-bar">
@@ -358,7 +358,7 @@ export function IndividualLessonBooking({
                   key={group.label}
                   type="button"
                   aria-pressed={group.label === activeGroup?.label}
-                  aria-label={`${group.label}, свободных слотов: ${group.slots.length}`}
+                  aria-label={`${group.label}, вариантов времени: ${group.slots.length}`}
                   onClick={() => {
                     setSelectedDayLabel(group.label);
                     setSlotId(null);
@@ -381,7 +381,7 @@ export function IndividualLessonBooking({
               <div className="calendar-panel">
                 <div className="calendar-panel-head">
                   <h4>{capitalizeFirst(activeGroup.label)}</h4>
-                  <p>{activeGroup.slots.length} доступных слотов</p>
+                  <p>Вариантов времени: {activeGroup.slots.length}</p>
                 </div>
                 <div className="calendar-times" role="group" aria-label="Время занятий">
                   {activeGroup.slots.map((slot) => (
@@ -519,7 +519,7 @@ export function IndividualLessonBooking({
             {isAuthenticated ? "Перейти к оплате" : "Войти и оплатить"}
           </button>
           <p className="booking-note">
-            Выбранный слот закрепляется за вами на время оплаты; занятие подтвердится после
+            Выбранное время закрепляется за вами на время оплаты; занятие подтвердится после
             поступления платежа.
           </p>
         </form>
@@ -531,7 +531,7 @@ export function IndividualLessonBooking({
             <span className="step-number">3</span>
             <div>
               <h2>У вас есть занятия в пакете</h2>
-              <p>Можно записаться на выбранный слот без новой покупки.</p>
+              <p>Можно записаться на выбранное время без новой покупки.</p>
             </div>
           </div>
           <div className="package-choice-list">

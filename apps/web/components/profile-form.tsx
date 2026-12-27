@@ -78,7 +78,7 @@ export function ProfileForm({ initialName, initialTimezone, email }: ProfileForm
   function handleDetect() {
     const detected = detectBrowserTimezone();
     if (!detected) {
-      setError("Не удалось определить часовой пояс. Выберите город в списке.");
+      setError("Не удалось определить время. Выберите город в списке.");
       requestAnimationFrame(() => errorRef.current?.focus());
       return;
     }
@@ -121,7 +121,7 @@ export function ProfileForm({ initialName, initialTimezone, email }: ProfileForm
       </div>
 
       <div className="field">
-        <label htmlFor="timezone">Часовой пояс</label>
+        <label htmlFor="timezone">Ваше время</label>
         <select
           id="timezone"
           name="timezone"
@@ -157,12 +157,12 @@ export function ProfileForm({ initialName, initialTimezone, email }: ProfileForm
         </div>
 
         <p className="field-hint" id={hintId}>
-          Выберите ближайший город. Если вашего пояса нет в списке, нажмите
-          «Определить автоматически» — пояс подставится по вашему устройству.
+          Выберите ближайший город. Если вашего города нет в списке, нажмите
+          «Определить автоматически» — время подставится по вашему устройству.
         </p>
         <p className="field-hint">
           {now
-            ? `Сейчас в выбранном поясе: ${formatTimeInTimezone(timezone, now)} (${getTimezoneOffset(timezone, now)}).`
+            ? `Сейчас в выбранном городе: ${formatTimeInTimezone(timezone, now)} (${getTimezoneOffset(timezone, now)}).`
             : null}
         </p>
       </div>

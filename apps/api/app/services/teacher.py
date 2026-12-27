@@ -136,7 +136,7 @@ async def _get_slot(
         query = query.with_for_update()
     slot = await session.scalar(query)
     if slot is None:
-        raise SlotNotFoundError("Слот не найден")
+        raise SlotNotFoundError("Время занятия не найдено")
     return slot
 
 
@@ -157,7 +157,7 @@ def _resolve_local(user: User, value: datetime) -> datetime:
 def _resolve_starts_at(user: User, value: datetime) -> datetime:
     starts_at = _resolve_local(user, value)
     if starts_at <= datetime.now(UTC):
-        raise SlotValidationError("Слот должен начинаться в будущем")
+        raise SlotValidationError("Время занятия должно быть в будущем")
     return starts_at
 
 
@@ -175,7 +175,7 @@ async def _ensure_no_overlap(
     if exclude_slot_id is not None:
         query = query.where(LessonSlot.id != exclude_slot_id)
     if await session.scalar(query.limit(1)) is not None:
-        raise SlotConflictError("Это время пересекается с другим слотом")
+        raise SlotConflictError("Это время пересекается с другим занятием")
 
 
 async def list_slots(session: AsyncSession) -> list[TeacherLessonSlotOut]:
@@ -219,7 +219,7 @@ async def create_slot(
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotConflictError("Слот на это время уже существует") from exc
+        raise SlotConflictError("Это время уже занято") from exc
 
     return _slot_out(await _get_slot(session, slot.id))
 
@@ -244,7 +244,9 @@ async def create_slots_bulk(
     cursor = start
     while cursor + duration <= end:
         if len(candidates) >= MAX_BULK_SLOTS:
-            raise SlotValidationError(f"За один раз можно создать не более {MAX_BULK_SLOTS} слотов")
+            raise SlotValidationError(
+                f"За один раз можно добавить не более {MAX_BULK_SLOTS} занятий"
+            )
         candidates.append(cursor)
         cursor += timedelta(minutes=interval_minutes)
     if not candidates:
@@ -293,7 +295,7 @@ async def create_slots_bulk(
         except IntegrityError as exc:
             await session.rollback()
             raise SlotConflictError(
-                "Не удалось создать слоты: часть времени уже занята. "
+                "Не удалось добавить занятия: часть времени уже занята. "
                 "Обновите страницу и попробуйте снова."
             ) from exc
 
@@ -310,7 +312,7 @@ async def update_slot(
 ) -> TeacherLessonSlotOut:
     slot = await _get_slot(session, slot_id, for_update=True)
     if slot.status != LessonSlotStatus.FREE.value:
-        raise SlotNotEditableError("Занятый слот нельзя изменить. Сначала отмените запись.")
+        raise SlotNotEditableError("Занятое время нельзя изменить. Сначала отмените запись.")
 
     if starts_at is not None:
         start = _resolve_starts_at(user, starts_at)
@@ -327,7 +329,7 @@ async def update_slot(
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotConflictError("Слот на это время уже существует") from exc
+        raise SlotConflictError("Это время уже занято") from exc
 
     return _slot_out(await _get_slot(session, slot_id))
 
@@ -335,13 +337,13 @@ async def update_slot(
 async def delete_slot(session: AsyncSession, slot_id: UUID) -> None:
     slot = await _get_slot(session, slot_id, for_update=True)
     if slot.status != LessonSlotStatus.FREE.value:
-        raise SlotNotEditableError("Занятый слот нельзя удалить. Сначала отмените запись.")
+        raise SlotNotEditableError("Занятое время нельзя удалить. Сначала отмените запись.")
     has_booking = await session.scalar(
         select(LessonBooking.id).where(LessonBooking.slot_id == slot_id).limit(1)
     )
     if has_booking is not None:
         raise SlotNotEditableError(
-            "С этим слотом связана история записей. Измените время или оставьте слот в расписании."
+            "С этим временем связана история записей. Измените время или оставьте его в расписании."
         )
 
     await session.delete(slot)
@@ -349,4 +351,6 @@ async def delete_slot(session: AsyncSession, slot_id: UUID) -> None:
         await session.commit()
     except IntegrityError as exc:
         await session.rollback()
-        raise SlotNotEditableError("Слот используется в записях и не может быть удалён") from exc
+        raise SlotNotEditableError(
+            "Это время используется в записях и не может быть удалено"
+        ) from exc

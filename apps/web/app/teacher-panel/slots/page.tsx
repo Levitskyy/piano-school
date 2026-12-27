@@ -7,7 +7,7 @@ import { getIndividualLessonOffers } from "@/lib/individual-lessons";
 import { getTeacherSlots } from "@/lib/teacher";
 
 export const metadata: Metadata = {
-  title: "Слоты для записи",
+  title: "Свободное время",
 };
 
 export default async function TeacherSlotsPage() {
@@ -27,11 +27,10 @@ export default async function TeacherSlotsPage() {
     <div className="panel-page">
       <header className="panel-page-head">
         <p className="eyebrow">Преподаватель</p>
-        <h1>Слоты для записи</h1>
+        <h1>Свободное время</h1>
         <p className="panel-lead">
-          Свободное время, которое ученики видят в расписании. Добавляйте,
-          переносите и удаляйте слоты. Время указано в вашем часовом поясе (
-          {user.timezone}).
+          Время, которое ученики видят в расписании. Добавляйте, переносите и
+          удаляйте занятия. Время указано по вашему местному времени.
         </p>
       </header>
 
