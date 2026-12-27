@@ -2,8 +2,6 @@
 
 Проект онлайн-школы фортепиано: продажа видеокурсов, разовых уроков и пакетов занятий с автоматической выдачей доступа после оплаты.
 
-Классическая школа. Живая музыка.
-
 - Исходный бриф: [docs/piano-school-project.md](docs/piano-school-project.md)
 - Функциональное ТЗ: [docs/online-piano-school-agent-spec.md](docs/online-piano-school-agent-spec.md)
 - Зафиксированные решения: [docs/project-foundation.md](docs/project-foundation.md)
